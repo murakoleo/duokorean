@@ -1,0 +1,470 @@
+/* ===================================================
+   Step 4: path.css
+   S字型学習パス・ユニットバナー・ノード・宝箱・ガイドブック
+   =================================================== */
+
+/* --- テーマカラー定義（ユニットごとに切り替え） --- */
+.theme-green {
+  --unit-bg: var(--duo-green);
+  --unit-dark: var(--duo-green-dark);
+  --unit-light: var(--duo-green-light);
+}
+
+.theme-purple {
+  --unit-bg: var(--duo-purple);
+  --unit-dark: var(--duo-purple-dark);
+  --unit-light: var(--duo-purple-light);
+}
+
+.theme-blue {
+  --unit-bg: var(--duo-blue);
+  --unit-dark: var(--duo-blue-dark);
+  --unit-light: var(--duo-blue-light);
+}
+
+.theme-orange {
+  --unit-bg: var(--duo-orange);
+  --unit-dark: var(--duo-orange-dark);
+  --unit-light: var(--duo-orange-light);
+}
+
+.theme-pink {
+  --unit-bg: #ff6b8b;
+  --unit-dark: #d64566;
+  --unit-light: #ffe3ea;
+}
+
+/* --- 固定ユニットバナー --- */
+.unit-banner {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin: 12px 16px 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background-color: var(--unit-bg, var(--duo-green));
+  box-shadow: 0 4px 0 var(--unit-dark, var(--duo-green-dark));
+  color: var(--duo-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.unit-banner-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.unit-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+.unit-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-guidebook {
+  --btn-bg: rgba(0, 0, 0, 0.14);
+  --btn-border: rgba(255, 255, 255, 0.35);
+  --btn-shadow: rgba(0, 0, 0, 0.25);
+  --btn-color: var(--duo-white);
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+/* ===================================================
+   S字学習パス本体
+   =================================================== */
+.path-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 16px 60px;
+  position: relative;
+}
+
+/* ユニット間の区切り見出し */
+.unit-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 34px 0 26px;
+  padding: 0 8px;
+  color: var(--duo-gray-300);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.unit-divider::before,
+.unit-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--duo-gray-200);
+}
+
+.unit-divider-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--duo-gray-400);
+  background-color: var(--duo-gray-100);
+  border: 2px solid var(--duo-gray-200);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* S字ノードの親ラッパー（左右のtranslateXはこの要素にかけるため押し込みと干渉しない） */
+.path-node-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 14px 0;
+  transition: transform 0.2s ease;
+}
+
+/* ノード周りの配置ボックス */
+.node-ring-box {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 外周プログレスリング（SVG） */
+.node-progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 92px;
+  height: 92px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--duo-gray-200);
+  stroke-width: 7;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--unit-bg, var(--duo-green));
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+/* 丸い立体ノードボタン */
+.path-node {
+  --node-bg: var(--unit-bg, var(--duo-green));
+  --node-shadow: var(--unit-dark, var(--duo-green-dark));
+  position: relative;
+  width: 70px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--node-bg);
+  box-shadow: 0 7px 0 var(--node-shadow);
+  color: var(--duo-white);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+/* 本家風の立体ハイライト */
+.path-node::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  width: 24px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.25);
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+.path-node:active:not(.node-locked) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--node-shadow);
+}
+
+/* 状態バリエーション */
+.path-node.node-locked {
+  --node-bg: var(--duo-gray-200);
+  --node-shadow: #c7c7c7;
+  color: var(--duo-gray-300);
+  cursor: pointer;
+}
+
+.path-node.node-completed {
+  --node-bg: var(--unit-bg, var(--duo-green));
+  --node-shadow: var(--unit-dark, var(--duo-green-dark));
+}
+
+.path-node.node-legendary {
+  --node-bg: linear-gradient(135deg, #ffd900 0%, #ffaa00 100%);
+  --node-shadow: #cc8000;
+  background: var(--node-bg);
+  color: #5c3d00;
+}
+
+.path-node.node-chest {
+  --node-bg: var(--duo-yellow);
+  --node-shadow: var(--duo-yellow-dark);
+  font-size: 28px;
+}
+
+.path-node.node-chest.chest-ready {
+  animation: bounceChest 1.8s ease-in-out infinite;
+}
+
+.path-node.node-chest.chest-opened {
+  --node-bg: var(--duo-gray-200);
+  --node-shadow: #c7c7c7;
+  opacity: 0.75;
+}
+
+/* 現在のノード上に浮かぶ「スタート！」吹き出し */
+.node-start-tooltip {
+  position: absolute;
+  top: -38px;
+  background-color: var(--duo-white);
+  color: var(--unit-bg, var(--duo-green));
+  border: 2px solid var(--duo-gray-200);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--duo-gray-200);
+  z-index: 5;
+  animation: floatTooltip 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.node-start-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background-color: var(--duo-white);
+  border-right: 2px solid var(--duo-gray-200);
+  border-bottom: 2px solid var(--duo-gray-200);
+}
+
+.node-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--duo-gray-400);
+  text-align: center;
+  max-width: 130px;
+}
+
+/* 横のマスコット装飾 */
+.path-side-mascot {
+  position: absolute;
+  font-size: 46px;
+  opacity: 0.9;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.08));
+}
+
+.path-side-mascot.left { left: -90px; top: 10px; }
+.path-side-mascot.right { right: -90px; top: 10px; }
+
+@keyframes floatTooltip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes bounceChest {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* ===================================================
+   モーダル内：レッスン起動カード・セクション・ガイドブック・カレンダー
+   =================================================== */
+.lesson-launch-box {
+  text-align: center;
+}
+
+.lesson-launch-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.lesson-launch-desc {
+  font-size: 14px;
+  color: var(--duo-gray-400);
+  margin-bottom: 18px;
+}
+
+.lesson-launch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* セクション一覧カード */
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-card {
+  border: 2px solid var(--duo-gray-200);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  text-align: left;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.section-card.active {
+  border-color: var(--duo-green);
+  background-color: var(--duo-green-light);
+}
+
+.section-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.section-card-desc {
+  font-size: 13px;
+  color: var(--duo-gray-400);
+}
+
+/* ガイドブック内のフレーズカード */
+.guidebook-note {
+  background-color: var(--duo-blue-light);
+  border-left: 4px solid var(--duo-blue);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.guidebook-phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guidebook-phrase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--duo-gray-200);
+  border-radius: var(--radius-md);
+}
+
+.guidebook-ko {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--duo-text);
+}
+
+.guidebook-pron {
+  font-size: 12px;
+  color: var(--duo-blue-dark);
+  font-weight: 700;
+}
+
+.guidebook-ja {
+  font-size: 13px;
+  color: var(--duo-gray-400);
+}
+
+/* ストリークカレンダー */
+.streak-modal-hero {
+  text-align: center;
+  padding: 10px 0 18px;
+}
+
+.streak-big-num {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--duo-orange);
+  line-height: 1.1;
+}
+
+.streak-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.cal-day-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--duo-gray-300);
+}
+
+.cal-day-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background-color: var(--duo-gray-100);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--duo-gray-400);
+}
+
+.cal-day-cell.completed {
+  background-color: var(--duo-orange);
+  color: var(--duo-white);
+}
+
+.cal-day-cell.freeze {
+  background-color: var(--duo-blue-light);
+  border: 2px solid var(--duo-blue);
+  color: var(--duo-blue-dark);
+}
+
+.cal-day-cell.today {
+  outline: 2px solid var(--duo-text);
+  outline-offset: 1px;
+}

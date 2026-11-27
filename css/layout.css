@@ -1,0 +1,330 @@
+/* ===================================================
+   Step 3: layout.css
+   アプリ外枠・トップバー・下部ナビ・モーダル・トースト通知
+   =================================================== */
+
+/* --- アプリ全体コンテナ --- */
+.app-shell {
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--duo-white);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 601px) {
+  .app-shell {
+    border-left: 2px solid var(--duo-gray-200);
+    border-right: 2px solid var(--duo-gray-200);
+  }
+}
+
+.main-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===================================================
+   上部ステータスバー
+   =================================================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--top-bar-height);
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+  background-color: var(--duo-white);
+  border-bottom: 2px solid var(--duo-gray-200);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 800;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.status-pill:hover {
+  background-color: var(--duo-gray-100);
+}
+
+.status-pill:active {
+  transform: scale(0.95);
+}
+
+.course-pill {
+  border: 2px solid var(--duo-gray-200);
+  background-color: var(--duo-white);
+  padding: 5px 10px;
+  font-size: 13px;
+  color: var(--duo-text);
+}
+
+.flag-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.caret {
+  font-size: 11px;
+  color: var(--duo-gray-300);
+}
+
+/* 連続記録（ストリーク）状態色 */
+.streak-pill {
+  color: var(--duo-gray-300);
+}
+
+.streak-pill.active-today {
+  color: var(--duo-orange);
+}
+
+.streak-pill.active-today #nav-streak-icon {
+  display: inline-block;
+  animation: pulseFlame 1.8s ease-in-out infinite;
+}
+
+.streak-pill.frozen {
+  color: var(--duo-blue);
+}
+
+/* ジェム＆ハート */
+.gems-pill {
+  color: var(--duo-blue);
+}
+
+.hearts-pill {
+  color: var(--duo-red);
+}
+
+/* ===================================================
+   メインスクロール領域
+   =================================================== */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--duo-white);
+  position: relative;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background-color: var(--duo-gray-200);
+  border-radius: 3px;
+}
+
+.tab-view {
+  min-height: 100%;
+  padding-bottom: 24px;
+}
+
+/* ===================================================
+   下部固定ナビゲーション（5タブ）
+   =================================================== */
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background-color: var(--duo-white);
+  border-top: 2px solid var(--duo-gray-200);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  color: var(--duo-gray-400);
+  transition: all 0.15s ease;
+}
+
+.nav-item:hover:not(.active) {
+  background-color: var(--duo-gray-100);
+}
+
+.nav-item.active {
+  background-color: var(--duo-blue-light);
+  border-color: #84d8ff;
+  color: var(--duo-blue-dark);
+}
+
+.nav-icon {
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+/* ===================================================
+   汎用モーダルダイアログ
+   =================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  backdrop-filter: blur(2px);
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 480px;
+  max-height: 86dvh;
+  background-color: var(--duo-white);
+  border-radius: 20px;
+  border: 2px solid var(--duo-gray-200);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: popIn 0.2s ease forwards;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 2px solid var(--duo-gray-200);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--duo-text);
+}
+
+.modal-body {
+  padding: 18px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 15px;
+}
+
+.modal-footer {
+  padding: 14px 18px;
+  border-top: 2px solid var(--duo-gray-200);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* モーダル内の共通フォームパーツ */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--duo-gray-400);
+  margin-bottom: 6px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--duo-gray-200);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--duo-text);
+  background-color: var(--duo-gray-100);
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--duo-blue);
+  background-color: var(--duo-white);
+}
+
+/* ===================================================
+   トースト通知
+   =================================================== */
+.toast-container {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  background-color: var(--duo-text);
+  color: var(--duo-white);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  animation: fadeSlideUp 0.2s ease forwards;
+}
+
+.toast.success {
+  background-color: var(--duo-green-dark);
+}
+
+.toast.info {
+  background-color: var(--duo-blue-dark);
+}
+
+.toast.warning {
+  background-color: var(--duo-orange-dark);
+}
+
+.toast.error {
+  background-color: var(--duo-red-dark);
+}
