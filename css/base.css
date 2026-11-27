@@ -46,7 +46,7 @@
   --radius-sm: 8px;
 
   /* フォント（日本語＋韓国語ハングル両方が綺麗に揃う構成） */
-  --font-main: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Meiryo", sans-serif;
+  --font-main: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Malgun Gothic", sans-serif;
 }
 
 /* --- リセット & スマホ操作最適化 --- */
